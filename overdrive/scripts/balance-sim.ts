@@ -48,6 +48,7 @@ interface Agg {
   perfectDodges: number;
   overdrives: number;
   stepMs: number[];
+  botMs: number[];
   maxProjectiles: number;
   anomalies: string[];
   heat: { move: number[]; kill: number[]; death: number[]; w: number; h: number; cell: number; halfW: number; halfH: number };
@@ -82,6 +83,7 @@ const agg: Agg = {
   perfectDodges: 0,
   overdrives: 0,
   stepMs: [],
+  botMs: [],
   maxProjectiles: 0,
   anomalies: [],
   heat: { move: new Array(GW * GH).fill(0), kill: new Array(GW * GH).fill(0), death: new Array(GW * GH).fill(0), w: GW, h: GH, cell: CELL, halfW: HW, halfH: HH },
@@ -109,7 +111,9 @@ for (let m = 0; m < MATCHES; m++) {
   const stillSince = new Map<number, { x: number; y: number; t: number }>();
   let ticks = 0;
   while (w.phase !== 'ended') {
+    const b0 = performance.now();
     bots.fillInputs(inputs);
+    agg.botMs.push(performance.now() - b0);
     const s = performance.now();
     w.step(inputs);
     agg.stepMs.push(performance.now() - s);
@@ -233,6 +237,7 @@ const summary = {
   perfectDodgesPerMatch: agg.perfectDodges / agg.matches,
   overdrivesPerMatch: agg.overdrives / agg.matches,
   simStepMs: { mean: +mean(agg.stepMs).toFixed(4), p99: +pct(agg.stepMs, 0.99).toFixed(4) },
+  botThinkMsPerTick11Bots: { mean: +mean(agg.botMs).toFixed(4), p99: +pct(agg.botMs, 0.99).toFixed(4) },
   maxActiveProjectiles: agg.maxProjectiles,
   anomalies: agg.anomalies.slice(0, 50),
   anomalyCount: agg.anomalies.length,

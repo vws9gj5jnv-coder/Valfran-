@@ -1,0 +1,35 @@
+name: OVERDRIVE
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['overdrive/**', '.github/workflows/overdrive.yml']
+  pull_request:
+    paths: ['overdrive/**', '.github/workflows/overdrive.yml']
+
+defaults:
+  run:
+    working-directory: overdrive
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: overdrive/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Balance soak (fails on any simulation anomaly)
+        run: npm run balance -- --matches 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: overdrive-dist
+          path: overdrive/dist
+          retention-days: 7

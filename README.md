@@ -61,3 +61,7 @@ d'environnement Vercel) pour que `canonical` et `sitemap.xml` pointent vers le b
 `https://votre-domaine.fr/sitemap.xml` dans la Google Search Console.
 
 `.github/workflows/ci.yml` construit le site à chaque push/PR et vérifie que le pré-rendu est complet (pages, canonical, 404, sitemap).
+
+## Autre projet du dépôt : OVERDRIVE
+Le dossier [`overdrive/`](overdrive/README.md) contient un jeu mobile (arena shooter) indépendant du site :
+il a son propre `package.json`, ses tests et sa CI (`.github/workflows/overdrive.yml`). Il n'affecte pas le build du site.

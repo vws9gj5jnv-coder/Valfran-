@@ -309,7 +309,7 @@ export class Hud {
   }
 
   // ------------------------------------------------------------------ per frame
-  update(dt: number, proj: Projector, perf: { calls: number; scale: number }): void {
+  update(dt: number, proj: Projector, perf: { calls: number; scale: number }, alpha = 1): void {
     const w = this.world;
     if (!w) return;
     this.time += dt;
@@ -343,8 +343,8 @@ export class Hud {
         if (L.root.style.display !== 'none') L.root.style.display = 'none';
         continue;
       }
-      const x = p.prevX + (p.x - p.prevX) * 1;
-      const y = p.prevY + (p.y - p.prevY) * 1;
+      const x = p.prevX + (p.x - p.prevX) * alpha;
+      const y = p.prevY + (p.y - p.prevY) * alpha;
       proj.project(x, y, 2.55, pt);
       if (!pt.visible) {
         if (L.root.style.display !== 'none') L.root.style.display = 'none';

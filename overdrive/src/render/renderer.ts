@@ -15,6 +15,7 @@ import { cutout, PALETTE } from './materials';
 import { PostFX } from './post';
 import { Vfx, type VfxHooks } from './vfx';
 import { CHARACTERS } from '../config/characters';
+import { WEAPONS } from '../config/weapons';
 
 export interface FrameUi {
   aiming: boolean;
@@ -227,7 +228,7 @@ export class GameRenderer {
           overdrive: p.overdriveTimer > 0,
           shield: !!ch.aegis && p.abilityTimer > 0,
           invuln: p.invuln > 0,
-          charge: p.charge >= 0 ? Math.min(1, p.charge / 0.75) : 0,
+          charge: p.charge >= 0 && WEAPONS[p.weapon].charge ? Math.min(1, p.charge / WEAPONS[p.weapon].charge!.time) : 0,
           hidden: false,
         },
         this.time,

@@ -189,7 +189,7 @@ export class Session {
       shakeScale: settings.value.cameraShake,
     });
     this.frameEvents.length = 0;
-    this.hud.update(frameDt, this.renderer, this.renderer.stats);
+    this.hud.update(frameDt, this.renderer, this.renderer.stats, alpha);
     this.input.updateVisuals(w, me);
     this.feedback.update(w);
 
