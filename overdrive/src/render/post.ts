@@ -29,7 +29,7 @@ const GradeShader = {
       float r2 = dot(c * vec2(uAspect, 1.0), c * vec2(uAspect, 1.0));
       // Activation pulse: brief barrel push, then a constant mild aberration while active.
       vec2 uv = vUv + c * (uPulse * 0.035 * (1.0 - r2));
-      float ca = uOverdrive * 0.0055 * (0.4 + r2 * 2.2);
+      float ca = uOverdrive * 0.0032 * (0.2 + r2 * 2.0);
       vec3 col;
       col.r = texture2D(tDiffuse, uv + c * ca).r;
       col.g = texture2D(tDiffuse, uv).g;
@@ -39,8 +39,9 @@ const GradeShader = {
       col += vec3(-0.004, 0.002, 0.012) * (1.0 - l);
       col *= mix(vec3(1.0), vec3(1.05, 1.0, 0.95), clamp(l, 0.0, 1.0));
       // Overdrive edge heat.
-      float edge = smoothstep(0.18, 0.62, r2);
-      col += vec3(1.0, 0.38, 0.0) * edge * uOverdrive * (0.10 + 0.04 * sin(uTime * 9.0));
+      // Heat stays on the screen edges so the centre of the fight keeps full contrast.
+      float edge = smoothstep(0.32, 0.8, r2);
+      col += vec3(1.0, 0.38, 0.0) * edge * uOverdrive * (0.07 + 0.025 * sin(uTime * 9.0));
       col *= 1.0 - uVignette * smoothstep(0.12, 0.75, r2);
       gl_FragColor = vec4(col, 1.0);
     }`,

@@ -142,7 +142,10 @@ export class Vfx {
     // Local aim indicators.
     const lg = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
     lg.translate(0.5, 0, 0);
-    this.aimLine = new THREE.Mesh(lg, additive(tx.beam, 0xffffff, 0.28));
+    // Streak texture is bright at u = 1: flip U so the line is brightest at the player and fades toward max range.
+    const luv = lg.attributes.uv as THREE.BufferAttribute;
+    for (let i = 0; i < luv.count; i++) luv.setX(i, 1 - luv.getX(i));
+    this.aimLine = new THREE.Mesh(lg, additive(tx.streak, 0xffffff, 0.45));
     this.aimLine.visible = false;
     this.aimCone = new THREE.Mesh(new THREE.BufferGeometry(), additive(null, 0xffffff, 0.12));
     this.aimCone.visible = false;
@@ -600,7 +603,7 @@ export class Vfx {
       this.aimLine.visible = !def.charge || pl.charge < 0;
       this.aimLine.position.set(x + dx * 0.5, 0.05, -(y + dy * 0.5));
       this.aimLine.rotation.set(0, Math.atan2(dy, dx), 0);
-      this.aimLine.scale.set(def.range - 0.5, 1, 0.35);
+      this.aimLine.scale.set(def.range - 0.5, 1, 0.42);
       (this.aimLine.material as THREE.MeshBasicMaterial).color.set(color);
     }
   }

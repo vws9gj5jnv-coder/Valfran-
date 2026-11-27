@@ -426,7 +426,7 @@ export class CharacterView {
 
     // Threat aura (escalates per level; Overlord gets a light pillar).
     const lvl = s.threat;
-    const auraOpacity = od ? 0.9 : [0, 0.18, 0.28, 0.4, 0.55, 0.75][lvl] ?? 0;
+    const auraOpacity = od ? 0.7 : [0, 0.18, 0.28, 0.4, 0.55, 0.75][lvl] ?? 0;
     this.auraMat.opacity = auraOpacity * (0.85 + 0.15 * Math.sin(time * 5));
     this.auraMat.color.set(lvl >= 4 ? 0xff5a1f : PALETTE.orange);
     this.aura.scale.setScalar(0.8 + lvl * 0.12 + (od ? 0.35 : 0));

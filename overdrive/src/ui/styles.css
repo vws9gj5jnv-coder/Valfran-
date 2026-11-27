@@ -896,6 +896,22 @@ button {
   font-family: var(--display);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
 }
+/* World-anchored overlays sit under the HUD panels: the panels always win. */
+.hud-labels,
+.hud-numbers,
+.hud-edges {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hud-top,
+.hud-banner,
+.hud-center,
+.hud-notifs,
+.hud-extract,
+.hud-respawn {
+  z-index: 2;
+}
 .hud-top {
   position: absolute;
   top: calc(8px + var(--safe-t));
@@ -1199,6 +1215,8 @@ button {
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
+  padding: 0.4rem 1.4rem;
+  background: radial-gradient(ellipse at center, rgba(16, 18, 22, 0.75), transparent 75%);
   opacity: 0;
 }
 .hud-respawn.show {
@@ -1334,7 +1352,7 @@ button {
   content: '';
   position: absolute;
   inset: 0;
-  box-shadow: inset 0 0 70px rgba(255, 121, 0, 0.35);
+  box-shadow: inset 0 0 50px rgba(255, 121, 0, 0.22);
   animation: pulse 0.7s infinite;
 }
 .hit-arc {

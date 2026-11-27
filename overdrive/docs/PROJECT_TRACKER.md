@@ -94,6 +94,18 @@ Légende : ⬜ Non commencée · 🟨 En développement · 🟩 Implémentée ·
 ## 5. Problèmes identifiés
 Voir `KNOWN_ISSUES.md`.
 
+### Corrections issues des tests navigateur (Phase 1)
+| Constat (captures / parcours Playwright) | Correction |
+|---|---|
+| La couche tactile interceptait les taps sur le bouton **pause** (inaccessible sur téléphone) | HUD placé au-dessus de la couche tactile, interactions limitées aux boutons |
+| Scène et métaux quasi noirs (pas d'éclairage d'environnement) | IBL `RoomEnvironment` + lumières rééquilibrées |
+| Aberration chromatique permanente, franges sur tous les bords | Aberration réservée à l'OVERDRIVE |
+| Personnages minuscules sur petit écran | Caméra rapprochée (23,5 → 19 m) |
+| Agent « robot en boîtes », armure noire illisible | Modèle refait : torse en V, épaulières, plaques claires sur combinaison carbone |
+| Étiquettes au-dessus des têtes par-dessus le chrono | Calques monde sous les panneaux HUD |
+| OVERDRIVE trop envahissant (voile orange sur toute la scène) | Chaleur limitée aux bords, aberration réduite |
+| Indicateur de visée quasi invisible | Texture réorientée (fondu le long de la portée) |
+
 ## 6. Objectifs de la prochaine étape (Phase 2 — finition du gameplay)
 1. **Tests joueurs réels** sur 3 téléphones (bas/milieu/haut de gamme) : contrôles, lisibilité, plaisir.
 2. Profilage sur appareil (Safari Web Inspector / Chrome remote debugging) et ajustement des profils.
