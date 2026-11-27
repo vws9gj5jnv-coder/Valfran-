@@ -1,0 +1,12 @@
+{
+  "name": "OVERDRIVE",
+  "short_name": "OVERDRIVE",
+  "description": "Competitive mobile arena shooter. Hunt. Dominate. Escape.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#101216",
+  "theme_color": "#101216",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
