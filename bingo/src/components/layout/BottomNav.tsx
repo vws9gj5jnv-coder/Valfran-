@@ -26,6 +26,7 @@ export function BottomNav({ unreadMessages = 0 }: { unreadMessages?: number }) {
             <li key={item.href}>
               <Link
                 href={item.href}
+                prefetch={item.href === '/' || item.href === '/explorer' ? undefined : false}
                 aria-current={active ? 'page' : undefined}
                 className={`relative flex min-h-16 flex-col items-center justify-center gap-0.5 text-[0.75rem] font-medium ${active ? 'text-encre' : 'text-encre-3'}`}
               >

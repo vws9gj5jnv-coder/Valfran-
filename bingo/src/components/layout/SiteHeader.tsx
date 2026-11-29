@@ -37,6 +37,7 @@ export function SiteHeader({ viewer, counters }: { viewer: Viewer | null; counte
             <>
               <Link
                 href="/espace/notifications"
+                prefetch={false}
                 className="relative inline-flex size-11 items-center justify-center rounded-full text-encre hover:bg-creme"
                 aria-label={counters?.notifications ? `Notifications, ${counters.notifications} non lues` : 'Notifications'}
               >
@@ -45,7 +46,7 @@ export function SiteHeader({ viewer, counters }: { viewer: Viewer | null; counte
                   <span className="absolute right-2 top-2 size-2.5 rounded-full bg-sapin ring-2 ring-ivoire" aria-hidden="true" />
                 ) : null}
               </Link>
-              <Link href="/espace" className="hidden min-h-11 items-center gap-2 rounded-full px-3 font-medium hover:bg-creme md:inline-flex">
+              <Link href="/espace" prefetch={false} className="hidden min-h-11 items-center gap-2 rounded-full px-3 font-medium hover:bg-creme md:inline-flex">
                 <span className="inline-flex size-8 items-center justify-center rounded-full bg-encre text-sm font-semibold text-papier" aria-hidden="true">
                   {viewer.displayName.charAt(0).toUpperCase()}
                 </span>

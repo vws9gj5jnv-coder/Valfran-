@@ -7,9 +7,9 @@ const nbsp = (s: string) => s.replace(/[  ]/g, ' ');
 
 describe('formats français', () => {
   it('affiche les euros et les budgets', () => {
-    expect(nbsp(formatBudget(12000))).toBe('jusqu’à 120 €'.replace('’', "'"));
-    expect(nbsp(formatBudget(12550))).toBe("jusqu'à 125,50 €");
-    expect(nbsp(formatBudget(150000))).toBe("jusqu'à 1 500 €");
+    expect(nbsp(formatBudget(12000))).toBe('jusqu’à 120 €');
+    expect(nbsp(formatBudget(12550))).toBe('jusqu’à 125,50 €');
+    expect(nbsp(formatBudget(150000))).toBe('jusqu’à 1 500 €');
   });
 
   it('comprend une saisie de prix', () => {

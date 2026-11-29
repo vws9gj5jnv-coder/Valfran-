@@ -82,11 +82,20 @@ export default async function ManageRequestPage({ params, searchParams }: Props)
       }
     >
       {sp.modifiee ? <p className="notice mb-6">Modifications enregistrées. Les correspondances ont été recalculées.</p> : null}
+      {(sp.prolongee || sp.rouverte) && !remaining.expired && r.status === 'open' ? (
+        <p className="notice mb-6" role="status">
+          {sp.rouverte ? 'Recherche rouverte' : 'Recherche prolongée'} : elle est visible {remaining.label.toLowerCase()}.
+        </p>
+      ) : null}
 
       {editable && (remaining.expired || remaining.soon || r.status === 'closed') ? (
         <div className="notice notice-warn mb-8 flex flex-wrap items-center justify-between gap-3">
           <p>{r.status === 'closed' ? 'Cette recherche est close.' : remaining.expired ? 'Votre recherche est terminée : elle n’apparaît plus.' : remaining.label + '.'}</p>
-          <ActionButton action={extendRequest.bind(null, r.id, 30)} className="btn btn-primary btn-sm">
+          <ActionButton
+            action={extendRequest.bind(null, r.id, 30)}
+            redirectTo={`/espace/demandes/${r.id}?${r.status === 'closed' ? 'rouverte' : 'prolongee'}=1`}
+            className="btn btn-primary btn-sm"
+          >
             {r.status === 'closed' ? 'Rouvrir pour 30 jours' : 'Prolonger de 30 jours'}
           </ActionButton>
         </div>

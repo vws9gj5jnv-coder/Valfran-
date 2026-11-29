@@ -10,9 +10,9 @@ export function formatEuros(cents: number | null | undefined): string {
   return cents % 100 === 0 ? eurosWhole.format(cents / 100) : eurosCents.format(cents / 100);
 }
 
-/** Budget d'un acheteur : « jusqu'à 120 € ». */
+/** Budget d'un acheteur : « jusqu’à 120 € ». */
 export function formatBudget(cents: number): string {
-  return `jusqu'à ${formatEuros(cents)}`;
+  return `jusqu’à ${formatEuros(cents)}`;
 }
 
 /** Convertit une saisie libre (« 120 », « 120,50 », « 1 200 € ») en centimes. */
@@ -89,7 +89,7 @@ export function formatSlot(start: string | Date, end: string | Date): string {
 export function formatFreshness(d: string | Date, now = new Date()): string {
   const date = toDate(d);
   const minutes = Math.max(0, Math.round((now.getTime() - date.getTime()) / 60000));
-  if (minutes < 2) return "à l'instant";
+  if (minutes < 2) return 'à l’instant';
   if (minutes < 60) return `il y a ${minutes} min`;
   const hours = Math.round(minutes / 60);
   if (hours < 24) return `il y a ${hours} h`;
@@ -109,9 +109,9 @@ export function formatRemaining(expiresAt: string | Date, now = new Date()): { l
   const ms = date.getTime() - now.getTime();
   if (ms <= 0) return { label: 'Recherche terminée', expired: true, soon: false };
   const days = Math.ceil(ms / 86400000);
-  if (days <= 1) return { label: "Se termine aujourd'hui", expired: false, soon: true };
+  if (days <= 1) return { label: 'Se termine aujourd’hui', expired: false, soon: true };
   if (days <= 3) return { label: `Se termine dans ${days} jours`, expired: false, soon: true };
-  return { label: `Jusqu'au ${formatShortDate(date, now)}`, expired: false, soon: false };
+  return { label: `Jusqu’au ${formatShortDate(date, now)}`, expired: false, soon: false };
 }
 
 export function plural(n: number, one: string, many: string): string {

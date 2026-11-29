@@ -1,13 +1,22 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { CommuneInput } from '@/components/location/CommuneInput';
 import { SITE_URL } from '@/lib/env';
 import { frenchError } from '@/lib/errors';
 import type { Place } from '@/lib/location';
+import { safeNext } from '@/lib/safe-redirect';
 import { getBrowserSupabase } from '@/lib/supabase/client';
+
+/**
+ * Après un changement de session, navigation complète plutôt que router.replace() :
+ * le routeur client garde les pages préchargées pendant que la personne était déconnectée,
+ * dont la redirection vers /connexion des pages privées. La réutiliser provoquerait une boucle.
+ */
+function continueWithSession(path: string) {
+  window.location.assign(safeNext(path));
+}
 
 function Field({
   id,
@@ -62,7 +71,6 @@ function Field({
 }
 
 export function SignInForm({ next }: { next: string }) {
-  const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -75,8 +83,7 @@ export function SignInForm({ next }: { next: string }) {
     try {
       const { error: err } = await getBrowserSupabase().auth.signInWithPassword({ email: email.trim(), password });
       if (err) throw err;
-      router.replace(next);
-      router.refresh();
+      continueWithSession(next);
     } catch (err) {
       setError(frenchError(err));
       setBusy(false);
@@ -105,7 +112,6 @@ export function SignInForm({ next }: { next: string }) {
 }
 
 export function SignUpForm({ next }: { next: string }) {
-  const router = useRouter();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -133,8 +139,7 @@ export function SignUpForm({ next }: { next: string }) {
       });
       if (err) throw err;
       if (data.session) {
-        router.replace(next);
-        router.refresh();
+        continueWithSession(next);
       } else {
         setSent(true);
         setBusy(false);
@@ -230,7 +235,6 @@ export function ForgotPasswordForm() {
 }
 
 export function NewPasswordForm() {
-  const router = useRouter();
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -246,8 +250,7 @@ export function NewPasswordForm() {
       setBusy(false);
       return;
     }
-    router.replace('/espace?mot-de-passe=modifie');
-    router.refresh();
+    continueWithSession('/espace?mot-de-passe=modifie');
   }
 
   return (

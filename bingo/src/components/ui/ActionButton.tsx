@@ -41,7 +41,8 @@ export function ActionButton({
         const r = await action();
         setConfirming(false);
         if (r.ok) {
-          if (r.message) setMsg({ ok: true, text: r.message });
+          // Quand on change de page, c'est la page d'arrivée qui confirme (ce bouton peut disparaître).
+          if (r.message && !redirectTo) setMsg({ ok: true, text: r.message });
           onDone?.(r);
           if (redirectTo) router.push(redirectTo);
           else if (refresh) router.refresh();

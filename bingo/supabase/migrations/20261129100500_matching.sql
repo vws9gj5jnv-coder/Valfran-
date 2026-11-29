@@ -675,7 +675,7 @@ begin
       if was_new then
         perform private.notify(
           it.owner_id, 'closet_match', 'closet:' || it.id::text,
-          'Quelqu''un cherche votre ' || it.title,
+          'Quelqu’un cherche votre ' || it.title,
           '{n} demandes correspondent à votre ' || it.title,
           r.title || ' · budget ' || private.euros(r.budget_cents) || ' · ' || r.commune_name
             || case when (e ->> 'distance_km')::numeric < 1 then ''

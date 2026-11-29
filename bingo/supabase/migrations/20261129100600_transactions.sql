@@ -145,7 +145,7 @@ begin
 
   select * into r from public.requests where id = p_request_id for update;
   if not found or r.status = 'removed' then
-    raise exception 'Cette demande n''existe plus.' using errcode = 'P0002', hint = 'REQUEST_NOT_FOUND';
+    raise exception 'Cette demande n’existe plus.' using errcode = 'P0002', hint = 'REQUEST_NOT_FOUND';
   end if;
 
   -- Après le verrou : un second envoi identique renvoie l'offre déjà créée.
@@ -158,10 +158,10 @@ begin
     raise exception 'Vous ne pouvez pas répondre à votre propre demande.' using errcode = '42501', hint = 'OWN_REQUEST';
   end if;
   if r.status <> 'open' or r.expires_at <= now() or public.is_suspended(r.buyer_id) then
-    raise exception 'Cette demande n''accepte plus d''offres.' using errcode = '55000', hint = 'REQUEST_NOT_OPEN';
+    raise exception 'Cette demande n’accepte plus d’offres.' using errcode = '55000', hint = 'REQUEST_NOT_OPEN';
   end if;
   if public.is_blocked_between(me, r.buyer_id) then
-    raise exception 'Vous ne pouvez pas faire d''offre à ce membre.' using errcode = '42501', hint = 'BLOCKED';
+    raise exception 'Vous ne pouvez pas faire d’offre à ce membre.' using errcode = '42501', hint = 'BLOCKED';
   end if;
   if exists (select 1 from public.offers o where o.request_id = r.id and o.seller_id = me
              and o.status in ('pending', 'on_hold', 'accepted')) then
@@ -169,10 +169,10 @@ begin
   end if;
 
   if v_condition is null or v_condition not in ('neuf', 'tres_bon', 'bon', 'correct', 'pieces') then
-    raise exception 'Indiquez l''état de votre objet.' using errcode = '22023', hint = 'CONDITION_REQUIRED';
+    raise exception 'Indiquez l’état de votre objet.' using errcode = '22023', hint = 'CONDITION_REQUIRED';
   end if;
   if not (v_condition = any(r.accepted_conditions)) then
-    raise exception 'L''acheteur n''accepte pas un objet %.', private.condition_label(v_condition)
+    raise exception 'L’acheteur n’accepte pas un objet %.', private.condition_label(v_condition)
       using errcode = '22023', hint = 'CONDITION_NOT_ACCEPTED';
   end if;
   if v_price < 100 or v_price > 5000000 then
@@ -191,7 +191,7 @@ begin
     select 1 from jsonb_array_elements(v_slots) s
     where coalesce(s ->> 'start', '') !~ '^\d{4}-\d{2}-\d{2}T' or coalesce(s ->> 'end', '') !~ '^\d{4}-\d{2}-\d{2}T'
   ) then
-    raise exception 'Ce créneau n''est pas valable.' using errcode = '22023', hint = 'SLOT_INVALID';
+    raise exception 'Ce créneau n’est pas valable.' using errcode = '22023', hint = 'SLOT_INVALID';
   end if;
   if exists (
     select 1 from jsonb_array_elements(v_slots) s
@@ -200,7 +200,7 @@ begin
        or (s ->> 'start')::timestamptz > now() + interval '90 days'
        or (s ->> 'end')::timestamptz - (s ->> 'start')::timestamptz > interval '12 hours'
   ) then
-    raise exception 'Ce créneau n''est pas valable.' using errcode = '22023', hint = 'SLOT_INVALID';
+    raise exception 'Ce créneau n’est pas valable.' using errcode = '22023', hint = 'SLOT_INVALID';
   end if;
   if v_message is not null and char_length(v_message) > 1000 then
     raise exception 'Votre message est trop long (1 000 caractères au maximum).' using errcode = '22023', hint = 'MESSAGE_TOO_LONG';
@@ -243,7 +243,7 @@ begin
 
   ev := private.evaluate_match(r, null, it.title, it.brand, it.reference, it.attributes, v_condition, it.lat, it.lon);
   if ev is not null and not (ev ->> 'eligible')::boolean then
-    raise exception 'Votre objet ne remplit pas une exigence de l''acheteur.' using errcode = '22023', hint = 'REQUIREMENT_MISMATCH';
+    raise exception 'Votre objet ne remplit pas une exigence de l’acheteur.' using errcode = '22023', hint = 'REQUIREMENT_MISMATCH';
   end if;
 
   insert into public.offers (id, request_id, buyer_id, seller_id, item_id, title, brand, reference, condition,
@@ -306,10 +306,10 @@ begin
   select * into o from public.offers where id = p_offer_id for update;
 
   if o.status = 'on_hold' and it.status <> 'available' then
-    raise exception 'Cet objet vient d''être réservé par une autre personne.' using errcode = '55000', hint = 'ITEM_UNAVAILABLE';
+    raise exception 'Cet objet vient d’être réservé par une autre personne.' using errcode = '55000', hint = 'ITEM_UNAVAILABLE';
   end if;
   if o.status not in ('pending', 'on_hold') then
-    raise exception 'Cette offre n''est plus disponible.' using errcode = '55000', hint = 'OFFER_NOT_PENDING';
+    raise exception 'Cette offre n’est plus disponible.' using errcode = '55000', hint = 'OFFER_NOT_PENDING';
   end if;
   if r.status <> 'open' then
     raise exception 'Vous avez déjà réservé un objet pour cette demande.' using errcode = '55000', hint = 'REQUEST_NOT_OPEN';
@@ -318,7 +318,7 @@ begin
     raise exception 'Votre recherche est terminée. Prolongez-la pour accepter cette offre.' using errcode = '55000', hint = 'REQUEST_EXPIRED';
   end if;
   if it.status <> 'available' then
-    raise exception 'Cet objet vient d''être réservé par une autre personne.' using errcode = '55000', hint = 'ITEM_UNAVAILABLE';
+    raise exception 'Cet objet vient d’être réservé par une autre personne.' using errcode = '55000', hint = 'ITEM_UNAVAILABLE';
   end if;
   if public.is_blocked_between(o.buyer_id, o.seller_id) or public.is_suspended(o.seller_id) then
     raise exception 'Cette offre ne peut pas être acceptée.' using errcode = '42501', hint = 'BLOCKED';
@@ -328,7 +328,7 @@ begin
   update public.requests set status = 'reserved', accepted_offer_id = o.id where id = r.id;
   update public.items set status = 'reserved' where id = it.id;
 
-  perform private.system_message(o.id, 'Offre acceptée : l''objet et la demande sont réservés. Convenez d''un créneau de remise.');
+  perform private.system_message(o.id, 'Offre acceptée : l’objet et la demande sont réservés. Convenez d’un créneau de remise.');
 
   if p_slot_index is not null and p_slot_index >= 0 then
     slot := o.proposed_slots -> p_slot_index;
@@ -344,7 +344,7 @@ begin
     o.seller_id, 'offer_update', 'offer:' || o.id::text,
     'Offre acceptée : ' || o.title, null,
     private.display_name(me) || ' a accepté votre offre à ' || private.euros(o.price_cents)
-      || case when appt is null then '. Convenez d''un créneau.' else '. Rendez-vous confirmé.' end,
+      || case when appt is null then '. Convenez d’un créneau.' else '. Rendez-vous confirmé.' end,
     private.conversation_link(o.id)
   );
 
@@ -354,10 +354,10 @@ begin
     where request_id = r.id and id <> o.id and status = 'pending'
     returning id, seller_id, title
   loop
-    perform private.system_message(other.id, 'L''acheteur a réservé un autre objet. Votre offre reste en attente au cas où la remise serait annulée.');
+    perform private.system_message(other.id, 'L’acheteur a réservé un autre objet. Votre offre reste en attente au cas où la remise serait annulée.');
     perform private.notify(other.seller_id, 'offer_update', 'offer:' || other.id::text,
       'Offre en attente : ' || other.title, null,
-      'L''acheteur a réservé un autre objet. Votre offre redeviendra active si la remise est annulée.',
+      'L’acheteur a réservé un autre objet. Votre offre redeviendra active si la remise est annulée.',
       private.conversation_link(other.id));
   end loop;
 
@@ -366,7 +366,7 @@ begin
     where item_id = it.id and id <> o.id and status = 'pending'
     returning id, buyer_id, title
   loop
-    perform private.system_message(other.id, 'Cet objet est réservé pour une autre remise. L''offre est en attente.');
+    perform private.system_message(other.id, 'Cet objet est réservé pour une autre remise. L’offre est en attente.');
   end loop;
 end;
 $$;
@@ -390,16 +390,16 @@ begin
     raise exception 'Offre introuvable.' using errcode = 'P0002', hint = 'OFFER_NOT_FOUND';
   end if;
   if o.status not in ('pending', 'on_hold') then
-    raise exception 'Cette offre n''est plus en attente de réponse.' using errcode = '55000', hint = 'OFFER_NOT_PENDING';
+    raise exception 'Cette offre n’est plus en attente de réponse.' using errcode = '55000', hint = 'OFFER_NOT_PENDING';
   end if;
   update public.offers
     set status = 'declined', decided_at = now(), status_reason = left(nullif(btrim(coalesce(p_reason, '')), ''), 200)
     where id = o.id;
-  perform private.system_message(o.id, 'Offre déclinée par l''acheteur.'
+  perform private.system_message(o.id, 'Offre déclinée par l’acheteur.'
     || coalesce(' Motif : ' || left(nullif(btrim(coalesce(p_reason, '')), ''), 200), ''));
   perform private.notify(o.seller_id, 'offer_update', 'offer:' || o.id::text,
     'Offre déclinée : ' || o.title, null,
-    'L''acheteur a décliné votre offre. Votre objet reste disponible pour d''autres demandes.',
+    'L’acheteur a décliné votre offre. Votre objet reste disponible pour d’autres demandes.',
     private.conversation_link(o.id));
 end;
 $$;
@@ -460,7 +460,7 @@ begin
   select * into it from public.items where id = o.item_id for update;
   select * into o from public.offers where id = p_offer_id for update;
   if o.status <> 'accepted' then
-    raise exception 'Il n''y a pas de remise en cours à annuler.' using errcode = '55000', hint = 'NOT_ACCEPTED';
+    raise exception 'Il n’y a pas de remise en cours à annuler.' using errcode = '55000', hint = 'NOT_ACCEPTED';
   end if;
 
   update public.offers
@@ -477,7 +477,7 @@ begin
 
   other_party := case when me = o.buyer_id then o.seller_id else o.buyer_id end;
   perform private.system_message(o.id, 'Remise annulée par ' || private.display_name(me) || '.'
-    || coalesce(' Motif : ' || reason, '') || ' La demande et l''objet sont de nouveau disponibles.');
+    || coalesce(' Motif : ' || reason, '') || ' La demande et l’objet sont de nouveau disponibles.');
   perform private.notify(other_party, 'offer_update', 'offer:' || o.id::text,
     'Remise annulée : ' || o.title, null,
     private.display_name(me) || ' a annulé la remise.' || coalesce(' Motif : ' || reason, ''),
@@ -493,7 +493,7 @@ begin
     perform private.system_message(other.id, 'La demande est de nouveau disponible : votre offre est réactivée.');
     perform private.notify(other.seller_id, 'offer_update', 'offer:' || other.id::text,
       'Offre réactivée : ' || other.title, null,
-      'La demande est de nouveau disponible. L''acheteur peut accepter votre offre.',
+      'La demande est de nouveau disponible. L’acheteur peut accepter votre offre.',
       private.conversation_link(other.id));
   end loop;
 
@@ -524,16 +524,16 @@ begin
     raise exception 'Offre introuvable.' using errcode = 'P0002', hint = 'OFFER_NOT_FOUND';
   end if;
   if o.status <> 'accepted' then
-    raise exception 'Le créneau se fixe une fois l''offre acceptée.' using errcode = '55000', hint = 'NOT_ACCEPTED';
+    raise exception 'Le créneau se fixe une fois l’offre acceptée.' using errcode = '55000', hint = 'NOT_ACCEPTED';
   end if;
   if p_starts_at is null or p_ends_at is null or p_ends_at <= p_starts_at then
-    raise exception 'Indiquez une heure de fin après l''heure de début.' using errcode = '22023', hint = 'SLOT_INVALID';
+    raise exception 'Indiquez une heure de fin après l’heure de début.' using errcode = '22023', hint = 'SLOT_INVALID';
   end if;
   if p_starts_at < now() - interval '5 minutes' then
     raise exception 'Choisissez un créneau à venir.' using errcode = '22023', hint = 'SLOT_PAST';
   end if;
   if p_starts_at > now() + interval '90 days' or p_ends_at - p_starts_at > interval '12 hours' then
-    raise exception 'Ce créneau n''est pas valable.' using errcode = '22023', hint = 'SLOT_INVALID';
+    raise exception 'Ce créneau n’est pas valable.' using errcode = '22023', hint = 'SLOT_INVALID';
   end if;
   if public.is_blocked_between(o.buyer_id, o.seller_id) then
     raise exception 'Action impossible avec ce membre.' using errcode = '42501', hint = 'BLOCKED';
@@ -576,10 +576,10 @@ begin
     raise exception 'Rendez-vous introuvable.' using errcode = 'P0002', hint = 'APPOINTMENT_NOT_FOUND';
   end if;
   if a.proposed_by = me then
-    raise exception 'C''est à l''autre participant de répondre.' using errcode = '42501', hint = 'OWN_PROPOSAL';
+    raise exception 'C’est à l’autre participant de répondre.' using errcode = '42501', hint = 'OWN_PROPOSAL';
   end if;
   if a.status <> 'proposed' or o.status <> 'accepted' then
-    raise exception 'Ce créneau n''attend plus de réponse.' using errcode = '55000', hint = 'APPOINTMENT_NOT_PENDING';
+    raise exception 'Ce créneau n’attend plus de réponse.' using errcode = '55000', hint = 'APPOINTMENT_NOT_PENDING';
   end if;
 
   if p_accept then
@@ -618,7 +618,7 @@ begin
     raise exception 'Rendez-vous introuvable.' using errcode = 'P0002', hint = 'APPOINTMENT_NOT_FOUND';
   end if;
   if a.status not in ('proposed', 'confirmed') then
-    raise exception 'Ce rendez-vous n''est plus actif.' using errcode = '55000', hint = 'APPOINTMENT_NOT_PENDING';
+    raise exception 'Ce rendez-vous n’est plus actif.' using errcode = '55000', hint = 'APPOINTMENT_NOT_PENDING';
   end if;
   update public.appointments set status = 'cancelled', responded_at = now() where id = a.id;
   perform private.system_message(o.id, 'Rendez-vous du ' || private.fr_datetime(a.starts_at) || ' annulé par '
@@ -660,7 +660,7 @@ begin
     return 'completed';
   end if;
   if o.status <> 'accepted' then
-    raise exception 'La remise ne peut être confirmée qu''après acceptation de l''offre.' using errcode = '55000', hint = 'NOT_ACCEPTED';
+    raise exception 'La remise ne peut être confirmée qu’après acceptation de l’offre.' using errcode = '55000', hint = 'NOT_ACCEPTED';
   end if;
 
   if me = o.buyer_id then
@@ -675,7 +675,7 @@ begin
       || private.display_name(other_party) || '.');
     perform private.notify(other_party, 'offer_update', 'offer:' || o.id::text,
       'Confirmez la remise : ' || o.title, null,
-      private.display_name(me) || ' a confirmé la remise de l''objet. Confirmez de votre côté.',
+      private.display_name(me) || ' a confirmé la remise de l’objet. Confirmez de votre côté.',
       private.conversation_link(o.id));
     return 'waiting';
   end if;

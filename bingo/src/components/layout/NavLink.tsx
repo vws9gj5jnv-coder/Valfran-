@@ -15,6 +15,7 @@ export function NavLink({ href, children, className = '', exact = false }: { hre
   return (
     <Link
       href={href}
+      prefetch={href.startsWith('/espace') || href.startsWith('/messages') ? false : undefined}
       aria-current={active ? 'page' : undefined}
       className={`relative inline-flex min-h-11 items-center px-1 font-medium transition-colors hover:text-encre ${active ? 'text-encre after:absolute after:inset-x-1 after:bottom-1.5 after:h-[2px] after:bg-encre' : 'text-encre-2'} ${className}`}
     >

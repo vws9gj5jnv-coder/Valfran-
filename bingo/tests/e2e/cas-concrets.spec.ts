@@ -129,7 +129,7 @@ test('recherche expirée : le propriétaire peut la prolonger', async ({ page })
   await login(page, BUYER, `/espace/demandes/${req!.id}`);
   await expect(page.getByText('Votre recherche est terminée : elle n’apparaît plus.')).toBeVisible();
   await page.getByRole('button', { name: 'Prolonger de 30 jours' }).click();
-  await expect(page.getByText('Recherche prolongée.')).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: /Recherche prolongée : elle est visible jusqu’au/ })).toBeVisible();
   await page.goto(`/demandes/${req!.id}`);
   await expect(page.getByText(/Cette recherche est terminée/)).toHaveCount(0);
 });
