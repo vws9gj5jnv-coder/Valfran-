@@ -125,7 +125,9 @@ export function SellerFlow({ viewerId, defaultPlace, recognitionEnabled }: { vie
     return () => {
       alive = false;
     };
-  }, [defaultPlace]);
+    // Chargement unique : la commune par défaut vient du serveur et change d'identité à chaque rendu.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (!draft) return;
@@ -143,6 +145,10 @@ export function SellerFlow({ viewerId, defaultPlace, recognitionEnabled }: { vie
 
   const go = useCallback(
     (s: Step) => {
+      setDraft((d) => {
+        if (d) saveDraft(OBJECT_DRAFT_KEY, d);
+        return d;
+      });
       router.push(s === 'depart' ? '/proposer' : `/proposer?etape=${s}`, { scroll: false });
     },
     [router],

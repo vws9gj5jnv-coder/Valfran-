@@ -20,7 +20,7 @@ import { clearDraft, loadDraft, saveDraft } from '@/lib/drafts';
 import { errorCode, frenchError, isNetworkError, OFFLINE_MESSAGE } from '@/lib/errors';
 import { formatBudget, formatEuros, parseEurosToCents } from '@/lib/format';
 import { placeLabel, type Place } from '@/lib/location';
-import { inferAttributes, normalizeRef, refRelation } from '@/lib/refs';
+import { detectReference, inferAttributes, normalizeRef, refRelation } from '@/lib/refs';
 import { getBrowserSupabase } from '@/lib/supabase/client';
 
 export type ComposerRequest = {
@@ -139,7 +139,11 @@ export function OfferComposer({
       const base: OfferDraft = {
         clientToken: crypto.randomUUID(),
         title: closetItem?.title ?? obj?.title ?? request.title,
-        reference: closetItem?.reference ?? obj?.reference ?? request.reference ?? '',
+        reference: closetItem
+          ? (closetItem.reference ?? '')
+          : obj
+            ? obj.reference || detectReference(obj.title) || ''
+            : (request.reference ?? ''),
         brand: closetItem?.brand ?? obj?.brand ?? request.brand ?? '',
         condition: (closetItem?.condition as ConditionId) ?? '',
         price: '',
@@ -164,7 +168,9 @@ export function OfferComposer({
     return () => {
       alive = false;
     };
-  }, [draftKey, fromObject, closetItem, request, sellerPlace]);
+    // Chargement unique par demande : les propriétés serveur changent d'identité à chaque rendu.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draftKey]);
 
   useEffect(() => {
     if (!d) return;

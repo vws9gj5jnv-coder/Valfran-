@@ -1,5 +1,5 @@
 import { Icon } from '@/components/Icon';
-import { conditionLabel, criterionValueLabel, type RequestCriterion } from '@/lib/categories';
+import { conditionLabel, criterionValueLabel, DEFAULT_CONDITIONS, type RequestCriterion } from '@/lib/categories';
 import type { RequestDetail } from '@/lib/data/requests';
 
 type Line = { label: string; note?: string };
@@ -21,9 +21,9 @@ export function splitCriteria(r: Pick<RequestDetail, 'category' | 'reference' | 
     if (c.value === 'indifferent') continue;
     (c.required ? required : preferred).push({ label: criterionValueLabel(r.category, c) });
   }
-  const all = ['neuf', 'tres_bon', 'bon', 'correct', 'pieces'];
   const accepted = r.accepted_conditions ?? [];
-  if (accepted.length && accepted.length < all.length) {
+  const isDefault = accepted.length === DEFAULT_CONDITIONS.length && DEFAULT_CONDITIONS.every((c) => accepted.includes(c));
+  if (accepted.length && !isDefault) {
     required.push({ label: `État : ${accepted.map((c) => conditionLabel(c).toLowerCase()).join(', ')}` });
   }
   const optional = (r.criteria ?? []).filter((c) => c.value === 'indifferent').map((c) => criterionValueLabel(r.category, c));

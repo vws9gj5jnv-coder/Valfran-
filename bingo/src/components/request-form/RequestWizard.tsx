@@ -190,7 +190,8 @@ export function RequestWizard({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const draftKey = mode === 'edit' ? `${DRAFT_KEY}:${initial!.id}` : DRAFT_KEY;
 
-  // Chargement du brouillon (retour arrière, connexion demandée, coupure réseau).
+  // Chargement du brouillon (retour arrière, connexion demandée, coupure réseau), une seule fois :
+  // les propriétés venant du serveur changent d'identité à chaque rendu et ne doivent pas l'écraser.
   useEffect(() => {
     let alive = true;
     (async () => {
@@ -206,7 +207,8 @@ export function RequestWizard({
     return () => {
       alive = false;
     };
-  }, [draftKey, defaultPlace, initial, mode]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draftKey]);
 
   // Sauvegarde automatique.
   useEffect(() => {
@@ -223,6 +225,7 @@ export function RequestWizard({
   const update = useCallback((patch: Partial<RequestDraft>) => setDraft((d) => (d ? { ...d, ...patch } : d)), []);
 
   const goStep = (s: Step) => {
+    if (draft) saveDraft(draftKey, draft);
     const q = new URLSearchParams(params.toString());
     if (s === 'essentiel') q.delete('etape');
     else q.set('etape', s);
@@ -742,6 +745,11 @@ function CriterionField({ def, state, onChange }: { def: CriterionDef; state?: C
   );
 }
 
+/** Les états par défaut (tout sauf « pour pièces ») ne sont pas affichés comme une exigence. */
+function sameConditions(list: string[]): boolean {
+  return list.length === DEFAULT_CONDITIONS.length && DEFAULT_CONDITIONS.every((c) => list.includes(c));
+}
+
 function RequestPreview({ draft }: { draft: RequestDraft }) {
   const cents = parseEurosToCents(draft.budget) ?? 0;
   const criteria = buildCriteria(draft.category, draft.criteria);
@@ -749,7 +757,7 @@ function RequestPreview({ draft }: { draft: RequestDraft }) {
     draft.reference.trim() && draft.referenceStrict ? `Référence ${draft.reference.trim()}` : null,
     draft.brand.trim() && draft.brandStrict ? `Marque ${draft.brand.trim()}` : null,
     ...criteria.filter((c) => c.required).map((c) => criterionValueLabel(draft.category, c)),
-    draft.conditions.length < 5 ? `État : ${draft.conditions.map((c) => conditionLabel(c).toLowerCase()).join(', ')}` : null,
+    !sameConditions(draft.conditions) ? `État : ${draft.conditions.map((c) => conditionLabel(c).toLowerCase()).join(', ')}` : null,
   ].filter(Boolean) as string[];
   const preferred = [
     draft.reference.trim() && !draft.referenceStrict ? `Référence ${draft.reference.trim()} ou équivalent` : null,
