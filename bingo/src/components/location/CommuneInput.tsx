@@ -44,26 +44,23 @@ export function CommuneInput({
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
   const reqId = useRef(0);
-  const lastValue = useRef<Place | null>(value);
+  const [syncedInsee, setSyncedInsee] = useState(value?.insee ?? null);
+  // Valeur imposée par le parent (ex. « Autour de moi ») : on met le texte à jour pendant le rendu.
+  if ((value?.insee ?? null) !== syncedInsee) {
+    setSyncedInsee(value?.insee ?? null);
+    setText(value ? value.name : '');
+  }
+
+  const query = text.trim();
+  const searchable = open && query.length >= 2 && !(value && query === value.name);
 
   useEffect(() => {
-    if (value?.insee !== lastValue.current?.insee) {
-      lastValue.current = value;
-      setText(value ? value.name : '');
-    }
-  }, [value]);
-
-  useEffect(() => {
-    const q = text.trim();
-    if (!open || q.length < 2 || (value && q === value.name)) {
-      setItems([]);
-      return;
-    }
+    if (!searchable) return;
     const current = ++reqId.current;
-    setLoading(true);
     const t = setTimeout(async () => {
+      setLoading(true);
       try {
-        const { data, error: e } = await getBrowserSupabase().rpc('search_communes', { q, lim: 7 });
+        const { data, error: e } = await getBrowserSupabase().rpc('search_communes', { q: query, lim: 7 });
         if (current !== reqId.current) return;
         if (e) throw e;
         setFailed(false);
@@ -79,11 +76,13 @@ export function CommuneInput({
       }
     }, 160);
     return () => clearTimeout(t);
-  }, [text, open, value]);
+  }, [query, searchable]);
+
+  const visibleItems = searchable ? items : [];
 
   function pick(s: Suggestion) {
     const place: Place = { insee: s.insee, name: s.name, department: s.department, lat: s.lat, lon: s.lon, postalCode: s.postal_code };
-    lastValue.current = place;
+    setSyncedInsee(place.insee);
     setText(s.name);
     setOpen(false);
     setItems([]);
@@ -97,21 +96,21 @@ export function CommuneInput({
     }
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setActive((a) => Math.min(items.length - 1, a + 1));
+      setActive((a) => Math.min(visibleItems.length - 1, a + 1));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setActive((a) => Math.max(0, a - 1));
     } else if (e.key === 'Enter') {
-      if (open && items[active]) {
+      if (open && visibleItems[active]) {
         e.preventDefault();
-        pick(items[active]);
+        pick(visibleItems[active]);
       }
     } else if (e.key === 'Escape') {
       setOpen(false);
     }
   }
 
-  const showList = open && (items.length > 0 || (text.trim().length >= 2 && !loading && !(value && text === value.name)));
+  const showList = searchable && (visibleItems.length > 0 || !loading);
   const describedBy = [error ? `${id}-erreur` : null].filter(Boolean).join(' ') || undefined;
 
   return (
@@ -153,7 +152,7 @@ export function CommuneInput({
       </div>
       {showList ? (
         <ul id={listId} role="listbox" className="absolute z-30 mt-1 max-h-72 w-full overflow-auto rounded-md border border-trait-fort bg-papier py-1 shadow-[var(--shadow-papier)]">
-          {items.map((s, i) => (
+          {visibleItems.map((s, i) => (
             <li
               key={s.insee}
               id={`${listId}-${i}`}
@@ -170,7 +169,7 @@ export function CommuneInput({
               <span className="text-sm text-encre-3 tabular">{s.postal_code ?? s.department}</span>
             </li>
           ))}
-          {items.length === 0 ? (
+          {visibleItems.length === 0 ? (
             <li className="px-3 py-2.5 text-sm text-encre-3">
               {failed ? 'Recherche indisponible pour le moment. Réessayez.' : 'Aucune commune trouvée. Vérifiez l’orthographe ou saisissez le code postal.'}
             </li>

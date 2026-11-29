@@ -97,6 +97,11 @@ export default async function RequestPage({ params, searchParams }: Props) {
             </p>
           ) : null}
 
+          {sp.publiee && isOwner ? (
+            <p className="notice mt-6" role="status">
+              <strong>Votre recherche est en ligne.</strong> Nous vous prévenons dès qu’une personne vous fait une offre.
+            </p>
+          ) : null}
           {statusNotice ? <p className={`${statusNotice.tone} mt-6`}>{statusNotice.text}</p> : null}
 
           <div className="mt-8 border-y-[1.5px] border-encre py-5">

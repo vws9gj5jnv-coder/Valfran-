@@ -16,8 +16,8 @@ language sql
 stable
 set search_path = ''
 as $$ select current_user in ('authenticated', 'anon') $$;
-grant usage on schema private to authenticated, anon;
-grant execute on function private.via_api() to authenticated, anon;
+grant usage on schema private to authenticated, anon, service_role;
+grant execute on function private.via_api() to authenticated, anon, service_role;
 
 create or replace function private.profiles_before_write()
 returns trigger
@@ -405,5 +405,5 @@ alter default privileges in schema public revoke execute on functions from publi
 -- Fonctions internes : aucun droit d'exécution par défaut (seuls les déclencheurs et les
 -- fonctions serveur les appellent), sauf via_api() utilisée par les déclencheurs d'écriture.
 revoke execute on all functions in schema private from public, anon, authenticated;
-grant execute on function private.via_api() to anon, authenticated;
+grant execute on function private.via_api() to anon, authenticated, service_role;
 alter default privileges in schema private revoke execute on functions from public, anon, authenticated;

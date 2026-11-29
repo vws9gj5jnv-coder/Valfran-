@@ -601,6 +601,20 @@ $$;
 --  Placard privé : alertes quand une demande correspond
 -- ────────────────────────────────────────────────────────────────────
 
+-- Une alerte interrompt le membre : on ne l'envoie que si rien ne contredit la demande
+-- (aucune différence, même sur une préférence comme la marque ou la référence).
+create or replace function private.alert_worthy(e jsonb)
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $$
+  select e is not null
+     and coalesce((e ->> 'relevant')::boolean, false)
+     and coalesce((e ->> 'eligible')::boolean, false)
+     and not exists (select 1 from jsonb_array_elements(coalesce(e -> 'criteria', '[]'::jsonb)) c where c ->> 'status' = 'mismatch')
+$$;
+
 create or replace function private.refresh_closet_matches_for_request(p_request_id uuid)
 returns void
 language plpgsql
@@ -646,9 +660,7 @@ begin
       and not public.is_suspended(i.owner_id)
   loop
     e := private.evaluate_match(r, it.category, it.title, it.brand, it.reference, it.attributes, it.condition, it.lat, it.lon);
-    if e is not null
-       and (e ->> 'relevant')::boolean
-       and (e ->> 'eligible')::boolean
+    if private.alert_worthy(e)
        and (e ->> 'distance_km')::real <= r.radius_km
        and (it.min_price_cents is null or it.min_price_cents <= r.budget_cents) then
       insert into public.closet_matches (item_id, request_id, owner_id, score, distance_km, evaluation)
@@ -666,7 +678,8 @@ begin
           'Quelqu''un cherche votre ' || it.title,
           '{n} demandes correspondent à votre ' || it.title,
           r.title || ' · budget ' || private.euros(r.budget_cents) || ' · ' || r.commune_name
-            || ' (' || round((e ->> 'distance_km')::numeric)::text || ' km)',
+            || case when (e ->> 'distance_km')::numeric < 1 then ''
+                    else ' (' || round((e ->> 'distance_km')::numeric)::text || ' km)' end,
           '/demandes/' || r.id::text || '?objet=' || it.id::text,
           '/espace/placard/' || it.id::text
         );
@@ -717,9 +730,7 @@ begin
     limit 200
   loop
     e := private.evaluate_match(r, it.category, it.title, it.brand, it.reference, it.attributes, it.condition, it.lat, it.lon);
-    if e is not null
-       and (e ->> 'relevant')::boolean
-       and (e ->> 'eligible')::boolean
+    if private.alert_worthy(e)
        and (it.min_price_cents is null or it.min_price_cents <= r.budget_cents) then
       -- Correspondances déjà affichées à l'écran lors de l'ajout : pas de nouvelle alerte.
       insert into public.closet_matches (item_id, request_id, owner_id, score, distance_km, evaluation, notified_at)
