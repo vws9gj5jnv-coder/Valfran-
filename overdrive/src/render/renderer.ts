@@ -176,7 +176,7 @@ export class GameRenderer {
       kick: (dx, dy, s) => this.rig.kick(dx, dy, s * this.rig.shakeScale),
       pulse: () => this.post?.triggerPulse(),
       characterShot: (id, s) => this.chars[id]?.onShot(s),
-      characterHit: (id) => this.chars[id]?.onHit(),
+      characterHit: (id, dx, dy) => this.chars[id]?.onHit(dx, dy),
       characterShield: (id) => this.chars[id]?.onShieldBlock(),
       characterDash: (id, d) => this.chars[id]?.startGhosts(d),
       characterSpawn: (id) => this.chars[id]?.onSpawn(),

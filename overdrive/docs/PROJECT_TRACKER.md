@@ -55,7 +55,7 @@ Légende : ⬜ Non commencée · 🟨 En développement · 🟩 Implémentée ·
 | Fonctionnalité | État | Remarque |
 |---|---|---|
 | Rendu Three.js : arène fusionnée/instanciée, IBL, ombres (Élevé/Ultra) | 🟩 | vérifié par captures Playwright |
-| Personnages procéduraux animés (marche synchronisée, torsion buste/jambes, inclinaison, recul, images rémanentes) | 🟩 | captures |
+| Opérateurs réalistes skinnés (squelette 18 os, équipement tactique, PBR), LOD menu/jeu, animation procédurale (foulée, IK de l'arme, flinch, chute) | ✅ | captures + test de budget de triangles |
 | VFX poolés (traînées, impacts, explosions, débris, anneaux, laser RAIL télégraphié) | 🟩 | captures |
 | Caméra dynamique (anticipation, zoom vitesse, secousses réglables, intro/outro, découpe « see-through ») | 🟩 | captures |
 | Post-traitement (bloom, étalonnage, signature OVERDRIVE) | 🟩 | profils Standard+ |
@@ -82,7 +82,7 @@ Légende : ⬜ Non commencée · 🟨 En développement · 🟩 Implémentée ·
 | Suite | Résultat | Commande |
 |---|---|---|
 | Typecheck strict TypeScript | ✅ 0 erreur | `npm run typecheck` |
-| Tests unitaires + intégration (30) | ✅ 30/30 | `npm test` |
+| Tests unitaires + intégration (31) | ✅ 31/31 | `npm test` |
 | Simulation d'équilibrage 24 matchs × 12 bots | ✅ 0 anomalie | `npm run balance` |
 | Expérience contrôlée 30 matchs (profil unique, loadouts équilibrés) | ✅ | `npm run balance -- --uniform opportunist` |
 | Build production | ✅ | `npm run build` |
@@ -105,6 +105,7 @@ Voir `KNOWN_ISSUES.md`.
 | Étiquettes au-dessus des têtes par-dessus le chrono | Calques monde sous les panneaux HUD |
 | OVERDRIVE trop envahissant (voile orange sur toute la scène) | Chaleur limitée aux bords, aberration réduite |
 | Indicateur de visée quasi invisible | Texture réorientée (fondu le long de la portée) |
+| Demande : personnages plus réalistes | Opérateurs humains skinnés en équipement tactique ; épaulières fixées au buste (elles « s'envolaient » en position de tir) ; LOD ajouté après mesure (140 k → 47 k triangles en match) |
 
 ## 6. Objectifs de la prochaine étape (Phase 2 — finition du gameplay)
 1. **Tests joueurs réels** sur 3 téléphones (bas/milieu/haut de gamme) : contrôles, lisibilité, plaisir.

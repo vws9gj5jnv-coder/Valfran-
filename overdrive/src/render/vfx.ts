@@ -56,7 +56,7 @@ export interface VfxHooks {
   kick(dx: number, dy: number, s: number): void;
   pulse(): void;
   characterShot(id: number, strength: number): void;
-  characterHit(id: number): void;
+  characterHit(id: number, dx: number, dy: number): void;
   characterShield(id: number): void;
   characterDash(id: number, duration: number): void;
   characterSpawn(id: number): void;
@@ -270,7 +270,7 @@ export class Vfx {
         if (!t) break;
         const color = e.crit ? PALETTE.orange : 0xffffff;
         this.sparks.emit({ x: e.x, y: SHOT_H, z: -e.y, count: e.crit ? 9 : 5, speed: 7, dir: tmpS.set(e.dx, 0.3, -e.dy), spread: 0.7, life: 0.25, size: e.crit ? 0.26 : 0.18, color, color2: PALETTE.red, gravity: 6, drag: 3 });
-        if (e.source !== 'hazard') hooks.characterHit(e.target);
+        if (e.source !== 'hazard') hooks.characterHit(e.target, e.dx, e.dy);
         if (e.target === localId) {
           hooks.shake(Math.min(0.45, 0.08 + e.amount / 120));
           hooks.kick(e.dx, e.dy, 0.12);

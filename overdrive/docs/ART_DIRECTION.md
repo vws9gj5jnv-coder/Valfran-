@@ -35,14 +35,24 @@ Jaune industriel `#E8B012` réservé aux bandes de danger. Les modes daltonisme 
 - Hiérarchie HUD : chiffres en gras, libellés minuscules espacés, fonds translucides 60 % pour rester lisibles sur tout décor.
 - Animations UI courtes (≤ 350 ms), entrées « pop » pour les événements, respect de `prefers-reduced-motion`.
 
-## Personnages (procéduraux)
-| Agent | Silhouette | Plaques | Accent |
-|---|---|---|---|
-| BOLT | élancé, crête sur le casque, ailerons latéraux | blanc froid | orange |
-| TITAN | épaules ×1,2, casque carré, émetteur de bouclier sur l'avant-bras | gris acier | bleu |
-| PULSE | médian, halo émetteur dorsal | gris-violet | violet |
+## Personnages — opérateurs réalistes (procéduraux)
+Humains aux proportions réelles (~7,5 têtes, agrandis ×1,22 en jeu pour rester lisibles vue de dessus) en équipement
+tactique de science-fiction crédible : combinaison en tissu technique (carte de normales tissée), membres musclés
+(profils de révolution), gilet porte-plaques avec poches et radio, ceinturon, protections d'épaules, coudières, gantelets,
+gants, plaques de cuisses, genouillères, protège-tibias, bottes à semelle, sac d'énergie dorsal, casque scellé à visière
+réfléchissante légèrement émissive. Matériaux PBR : plaques à rayures et zones mates (cartes de normales et de rugosité
+procédurales), nylon, métal du canon.
 
-Torse en V, épaulières en dôme, gantelets, sac d'énergie dorsal lumineux. Silhouettes distinctes vues de dessus.
+| Agent | Silhouette | Plaques | Équipement | Accent |
+|---|---|---|---|---|
+| BOLT | léger, élancé, antenne et crête sur le casque | céramique blanc froid | nylon noir | orange |
+| TITAN | lourd (×1,2), casque d'assaut à plaque faciale, émetteur de bouclier à l'avant-bras | acier gris | vert olive | bleu |
+| PULSE | médian, halo émetteur dorsal à 4 nœuds | composite sable | coyote | violet |
+
+Animation : foulée calée sur la vitesse (flexion du genou au balancier, tangage du pied, balancement et roulis du bassin),
+hanches vers le déplacement et buste vers la visée, arme tenue à deux mains par cinématique inverse (le recul déplace les
+mains), recul du buste à l'impact selon la direction du tir, accroupissement pendant le dash, respiration au repos,
+chute dans la direction du tir mortel puis disparition dans le sol.
 
 ## Effets
 - Chaque action a un retour : flash de bouche orienté, étincelles d'impact colorées, éclat blanc sur le personnage touché,

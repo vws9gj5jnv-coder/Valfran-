@@ -68,8 +68,11 @@ Séparation stricte : `sim` ne connaît ni le DOM ni Three.js ; `render`/`ui`/`a
   `RoomEnvironment` (indispensable pour les métaux) + flaques de lumière additives + 2 lumières ponctuelles poolées (explosions).
 - **Découpe « see-through »** : injection `onBeforeCompile` dans les matériaux hauts ; les fragments entre la caméra et le
   joueur sont tramés (Bayer 4×4) dans un cercle autour de lui.
-- **Personnages** : primitives fusionnées par matériau (≈ 10 draw calls), animation procédurale (cycle de marche à la distance,
-  bas du corps vers le déplacement, buste vers la visée, inclinaison à l'accélération, recul, étirement de dash, respiration).
+- **Personnages** : maillages skinnés procéduraux (squelette de 18 os, poids lissés aux coudes/genoux/cou), 5 matériaux
+  PBR partagés par un seul squelette (5 draw calls + arme), cartes de normales/rugosité générées au démarrage.
+  **LOD** : modèle complet (~12 k triangles) pour le gros plan du menu, modèle allégé (~2,0–2,5 k) en jeu ; budget vérifié
+  par `tests/render.test.ts`. Animation procédurale : foulée, torsion bassin/buste, IK analytique à 2 os pour tenir l'arme,
+  recul, flinch directionnel, chute à la mort. Mesuré en match (12 joueurs) : ~47 k triangles, ~115 draw calls (profil Standard).
 - **VFX** : 2 systèmes de particules `GL_POINTS` (additif / prémultiplié) à capacité fixe, traînées instanciées, pools de
   quads (flashs, anneaux, rayons, brûlures), débris instanciés à physique simple.
 - **Post** : bloom (Élevé/Ultra), passe d'étalonnage + signature OVERDRIVE (aberration radiale + impulsion), OutputPass ACES.
@@ -97,8 +100,8 @@ Séparation stricte : `sim` ne connaît ni le DOM ni Three.js ; `render`/`ui`/`a
 | Élevé | DPR ≤ 2 | 1024² | + bloom | 1600 | 60 |
 | Ultra | DPR ≤ 3 | 2048² | + bloom, AA | 2400 | 120 |
 
-Mesuré dans le navigateur headless (rendu **logiciel** SwiftShader, non représentatif) : ~60–85 draw calls et ~11–13 k triangles
-en plein combat à 12 joueurs. Zéro allocation dans les boucles chaudes (pools, tableaux typés).
+Mesuré dans le navigateur headless (rendu **logiciel** SwiftShader, non représentatif) : ~115 draw calls et ~47 k triangles
+en plein combat à 12 joueurs (opérateurs réalistes en LOD bas). Zéro allocation dans les boucles chaudes (pools, tableaux typés).
 **Aucun objectif de FPS n'est déclaré atteint** : profilage sur appareils réels requis (Phase 2/6).
 
 ## 8. Audio

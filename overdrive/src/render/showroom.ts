@@ -20,7 +20,7 @@ export class Showroom {
   private time = 0;
   private aim = -Math.PI / 2;
   /** Horizontal framing offset (character sits right of the menu panel). */
-  offset = 0.9;
+  offset = 0.75;
 
   constructor() {
     const tx = getTextures();
@@ -73,7 +73,7 @@ export class Showroom {
         this.scene.remove(this.char.root);
         this.char.dispose();
       }
-      this.char = new CharacterView(id, true);
+      this.char = new CharacterView(id, true, 'high');
       this.char.ring.visible = false;
       this.charId = id;
       this.scene.add(this.char.root);
@@ -93,8 +93,8 @@ export class Showroom {
     this.aim += dt * 0.35;
     const aspect = this.camera.aspect;
     const off = aspect > 1.3 ? this.offset : 0;
-    this.camera.position.set(-off + Math.sin(t * 0.15) * 0.3, 2.2, 8);
-    this.camera.lookAt(-off, 0.9, 0);
+    this.camera.position.set(-off + Math.sin(t * 0.15) * 0.25, 1.75, 7.4);
+    this.camera.lookAt(-off, 0.72, 0);
     if (this.char) {
       this.char.root.position.set(0, 0.18, 0);
       this.char.update(

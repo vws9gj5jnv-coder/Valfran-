@@ -14,7 +14,7 @@ npm run dev        # puis ouvrir l'URL affichée (sur téléphone : même Wi-Fi,
 
 | Commande | Rôle |
 |---|---|
-| `npm test` | 30 tests (simulation, IA/carte, tutoriel) |
+| `npm test` | 31 tests (simulation, IA/carte, tutoriel, budget de rendu) |
 | `npm run balance` | 24 matchs de 12 bots → rapport + cartes de chaleur (`reports/`) |
 | `npm run build` | build de production (`dist/`, PWA hors ligne) |
 | `npm run smoke` | parcours complet dans Chromium headless avec écran tactile émulé |

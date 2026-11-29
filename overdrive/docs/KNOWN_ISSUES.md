@@ -14,4 +14,5 @@
 | K10 | Mineur | Le tableau de résultats nécessite un défilement sur les très petits écrans (≤ 390 px de haut). | Mise en page compacte |
 | K11 | Mineur | Classement, boutique, maîtrise, défis, amis : non implémentés (et donc non affichés, conformément au brief). | Phases 4–5 |
 | K12 | Mineur | Le nom « OVERDRIVE » n'a pas fait l'objet d'une recherche de marque. | Avant soumission |
+| K14 | Mineur | IK des bras sans contrôle de torsion : rotation de l'avant-bras approximative en gros plan ; visages entièrement casqués (choix assumé, évite l'effet « vallée dérangeante »). | IK avec contrôle de pôle/torsion si nécessaire |
 | K13 | Info | Mode plein écran / verrouillage paysage best-effort (refusé par certains navigateurs) ; un écran « tournez l'appareil » s'affiche en portrait. | Natif via Capacitor |
