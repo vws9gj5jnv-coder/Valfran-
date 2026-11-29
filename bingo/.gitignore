@@ -1,0 +1,20 @@
+# dépendances et builds
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# environnement local (ne jamais committer de clés)
+.env
+.env.local
+.env.*.local
+
+# tests
+playwright-report
+test-results
+tests/.auth
+
+# divers
+.DS_Store
+*.log
