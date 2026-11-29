@@ -285,7 +285,9 @@
   }
   .choice:has(input:checked),
   .choice[aria-pressed='true'],
-  .choice[aria-checked='true'] {
+  .choice[aria-checked='true'],
+  .choice[aria-current='page'],
+  .choice[aria-current='true'] {
     background: var(--color-encre);
     border-color: var(--color-encre);
     color: var(--color-papier);

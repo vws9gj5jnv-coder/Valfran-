@@ -79,7 +79,7 @@ export default async function ExplorerPage({ searchParams }: Props) {
             const active = state.cat === c.id;
             return (
               <li key={c.id || 'toutes'}>
-                <Link href={`/explorer${toQuery({ ...state, cat: c.id })}`} scroll={false} aria-current={active ? 'page' : undefined} className="choice" aria-pressed={active}>
+                <Link href={`/explorer${toQuery({ ...state, cat: c.id })}`} scroll={false} aria-current={active ? 'page' : undefined} className="choice">
                   {c.label}
                 </Link>
               </li>

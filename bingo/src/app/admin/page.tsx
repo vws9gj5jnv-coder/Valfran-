@@ -58,10 +58,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <h1 className="font-display text-[2.25rem] font-extrabold leading-none tracking-[-0.03em]">Modération</h1>
       <p className="mt-2 text-encre-2">Les signalements conservent une copie du contenu au moment du signalement.</p>
       <nav className="mt-6 flex gap-2" aria-label="Filtre">
-        <Link href="/admin" className="choice" aria-pressed={view === 'ouverts'}>
+        <Link href="/admin" className="choice" aria-current={view === 'ouverts' ? 'page' : undefined}>
           À traiter
         </Link>
-        <Link href="/admin?vue=traites" className="choice" aria-pressed={view === 'traites'}>
+        <Link href="/admin?vue=traites" className="choice" aria-current={view === 'traites' ? 'page' : undefined}>
           Traités
         </Link>
       </nav>

@@ -1,0 +1,54 @@
+name: Bingo
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['bingo/**', '.github/workflows/bingo.yml']
+  pull_request:
+    paths: ['bingo/**', '.github/workflows/bingo.yml']
+
+defaults:
+  run:
+    working-directory: bingo
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: bingo/.nvmrc
+          cache: npm
+          cache-dependency-path: bingo/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test:unit
+
+      - name: Démarrer Supabase en local
+        run: npm run db:start
+      - name: Écrire .env.local
+        run: |
+          eval "$(npx supabase status -o env)"
+          {
+            echo "NEXT_PUBLIC_SITE_URL=http://localhost:3000"
+            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL"
+            echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$PUBLISHABLE_KEY"
+            echo "SUPABASE_SECRET_KEY=$SECRET_KEY"
+            echo "NEXT_PUBLIC_DEMO_MODE=true"
+          } > .env.local
+      - run: npm run test:db
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Parcours de bout en bout
+        run: npm run test:e2e
+        env:
+          CI: 'true'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: bingo/playwright-report
+          retention-days: 7

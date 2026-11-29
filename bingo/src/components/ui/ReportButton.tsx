@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { Dialog } from '@/components/ui/Dialog';
@@ -30,6 +31,7 @@ export function ReportButton({
   label?: string;
   className?: string;
 }) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('');
   const [details, setDetails] = useState('');
@@ -68,7 +70,7 @@ export function ReportButton({
         {!signedIn ? (
           <div className="space-y-4">
             <p>Connectez-vous pour signaler un contenu : cela nous permet de traiter les signalements sérieusement.</p>
-            <Link href={`/connexion?suite=${encodeURIComponent(typeof window !== 'undefined' ? window.location.pathname : '/')}`} className="btn btn-primary btn-block">
+            <Link href={`/connexion?suite=${encodeURIComponent(pathname)}`} className="btn btn-primary btn-block">
               Se connecter
             </Link>
           </div>

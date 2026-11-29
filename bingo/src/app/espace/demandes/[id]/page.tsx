@@ -134,7 +134,7 @@ export default async function ManageRequestPage({ params, searchParams }: Props)
                 ['etat', 'État'],
                 ['distance', 'Distance'],
               ].map(([k, l]) => (
-                <Link key={k} href={`?tri=${k}`} scroll={false} className="choice !min-h-9 !px-3 !py-1" aria-pressed={sort === k} aria-current={sort === k ? 'true' : undefined}>
+                <Link key={k} href={`?tri=${k}`} scroll={false} className="choice !min-h-9 !px-3 !py-1" aria-current={sort === k ? 'true' : undefined}>
                   {l}
                 </Link>
               ))}

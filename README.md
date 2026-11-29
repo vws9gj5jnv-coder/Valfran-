@@ -1,5 +1,8 @@
 # Valfran Mécanique — site officiel
 
+> **Bingo** — ce dépôt contient aussi, dans [`bingo/`](bingo/README.md), Bingo : le site de seconde main où les
+> acheteurs publient ce qu’ils recherchent (Next.js, TypeScript, Supabase). Voir `bingo/README.md`.
+
 Mécanique automobile à domicile & vente de véhicules d'occasion (Haute-Saône / Vosges).
 
 **Stack :** React 18 · Vite · Tailwind CSS · Framer Motion · Lucide · React Router (routes chargées à la demande).

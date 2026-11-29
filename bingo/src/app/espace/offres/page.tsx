@@ -32,10 +32,10 @@ export default async function MyOffersPage({ searchParams }: { searchParams: Pro
   return (
     <SpaceShell title="Mes offres" intro="Statut et prochaine étape de chaque proposition.">
       <nav aria-label="Type d’offres" className="mb-6 flex gap-2">
-        <Link href="/espace/offres" className="choice" aria-pressed={tab === 'envoyees'} aria-current={tab === 'envoyees' ? 'page' : undefined}>
+        <Link href="/espace/offres" className="choice" aria-current={tab === 'envoyees' ? 'page' : undefined}>
           Envoyées
         </Link>
-        <Link href="/espace/offres?vue=recues" className="choice" aria-pressed={tab === 'recues'} aria-current={tab === 'recues' ? 'page' : undefined}>
+        <Link href="/espace/offres?vue=recues" className="choice" aria-current={tab === 'recues' ? 'page' : undefined}>
           Reçues
         </Link>
       </nav>

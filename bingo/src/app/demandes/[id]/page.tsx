@@ -97,6 +97,17 @@ export default async function RequestPage({ params, searchParams }: Props) {
             </p>
           ) : null}
 
+          {photo ? (
+            <figure className="mt-6 lg:hidden">
+              <div className="relative overflow-hidden rounded-[2px] bg-creme">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={photo} alt={`Photo de référence pour : ${r.title}`} className="max-h-[22rem] w-full object-cover" />
+                <span className="photo-tag">Photo de référence</span>
+              </div>
+              <figcaption className="mt-2 text-sm text-encre-3">Fournie par l’acheteur pour montrer le modèle recherché. Ce n’est pas un objet en vente.</figcaption>
+            </figure>
+          ) : null}
+
           {sp.publiee && isOwner ? (
             <p className="notice mt-6" role="status">
               <strong>Votre recherche est en ligne.</strong> Nous vous prévenons dès qu’une personne vous fait une offre.
@@ -160,7 +171,7 @@ export default async function RequestPage({ params, searchParams }: Props) {
         <aside className="lg:col-span-5">
           <div className="lg:sticky lg:top-24">
             {photo ? (
-              <figure>
+              <figure className="hidden lg:block">
                 <div className="relative overflow-hidden rounded-[2px] bg-creme">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={photo} alt={`Photo de référence pour : ${r.title}`} className="w-full object-cover" />
