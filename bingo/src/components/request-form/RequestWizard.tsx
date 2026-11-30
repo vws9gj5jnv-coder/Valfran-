@@ -31,6 +31,7 @@ import { placeLabel, rememberPlace, type Place } from '@/lib/location';
 import { detectReference } from '@/lib/refs';
 import { getBrowserSupabase } from '@/lib/supabase/client';
 import type { RequestDetail } from '@/lib/data/requests';
+import { newId } from '@/lib/uuid';
 
 type CriterionState = { value: string; required: boolean };
 
@@ -73,7 +74,7 @@ function addDays(days: number): string {
 
 function emptyDraft(place: Place | null): RequestDraft {
   return {
-    requestId: crypto.randomUUID(),
+    requestId: newId(),
     title: '',
     budget: '',
     place,

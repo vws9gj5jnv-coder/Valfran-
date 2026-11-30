@@ -19,12 +19,13 @@ Prérequis : Node.js 22 et Docker (pour Supabase en local).
 ```bash
 cd bingo
 npm install
-npm run db:start            # Supabase local : base, authentification, stockage, e-mails de test
-npx supabase status -o env  # affiche l'URL et les clés locales
-cp .env.example .env.local  # puis reportez NEXT_PUBLIC_SUPABASE_URL, la clé publiable et la clé secrète
-npm run demo:seed           # données de démonstration (local uniquement)
-npm run dev                 # http://localhost:3000
+npm run db:start    # Supabase local : base, authentification, stockage, e-mails de test
+npm run env:local   # écrit .env.local avec l'URL et les clés du Supabase local
+npm run demo:seed   # données de démonstration (local uniquement)
+npm run dev         # http://localhost:3000
 ```
+
+`.env.example` décrit chaque variable si vous préférez remplir `.env.local` à la main.
 
 Les migrations (`supabase/migrations`) sont appliquées au démarrage. Pour repartir d’une base vierge :
 `npm run db:reset` puis `npm run demo:seed`. Les e-mails envoyés en local (inscription, mot de passe oublié) sont
@@ -46,6 +47,33 @@ photo près d’Épinal** et un **pantalon décrit par ses mesures réelles**. E
 `npm run demo:seed`, qui refuse de s’exécuter sur une URL Supabase distante (sauf `BINGO_DEMO_SEED=autoriser` pour
 un projet de démonstration dédié). Aucune donnée fictive n’est présente dans les migrations : la production démarre
 vide. Activez `NEXT_PUBLIC_DEMO_MODE=true` sur un environnement de démonstration pour afficher un bandeau.
+
+### Essayer Bingo en cinq minutes
+
+1. **Sans compte** : l’accueil, puis « Recherchés autour de vous » et l’Explorer (cherchez `DTW285`).
+2. **Vendeur** — connectez-vous avec `vendeur@demo.bingo.test`, touchez « J’ai un objet », puis « Saisir un nom ou une
+   référence » et tapez `Makita DTW 285`. La demande de Camille apparaît : « Référence exacte · À 20 km · Batterie
+   facultative ». « Proposer le mien » : état, prix, photo, créneau, puis « Envoyer mon offre ».
+3. **Acheteuse** — dans une fenêtre de navigation privée, connectez-vous avec `acheteur@demo.bingo.test` : « Mon
+   espace » montre l’offre à comparer. Acceptez-la, puis échangez dans la messagerie (créneau, adresse partagée en privé).
+4. **Remise** — chacun touche « Confirmer la remise », puis l’acheteuse laisse un avis.
+5. **Confidentialité** — avec `curieux@demo.bingo.test`, ouvrez l’adresse de la conversation ou d’un objet du placard
+   de Julien : « Cette page n’existe pas, ou plus. »
+
+Le placard de Julien contient aussi un objectif Pentax qui correspond à une demande proche d’Épinal (« Mon placard »).
+
+### Sur un téléphone, avec le même Wi-Fi
+
+```bash
+npm run env:local -- --reseau   # utilise l'adresse de l'ordinateur sur le Wi-Fi (ex. 192.168.1.20)
+npm run build
+npm run start
+```
+
+Ouvrez ensuite sur le téléphone l’adresse affichée, par exemple `http://192.168.1.20:3000`. Si l’ordinateur demande
+d’autoriser les connexions entrantes, acceptez. « Prendre une photo » ouvre l’appareil photo ; sans HTTPS, le
+téléphone refuse « Autour de moi » : saisissez la commune. Pour revenir à l’ordinateur seul : `npm run env:local`,
+puis relancez. Pour tout essayer en HTTPS (localisation comprise), déployez une démonstration (voir Déploiement).
 
 ---
 
@@ -75,6 +103,7 @@ Sans `ANTHROPIC_API_KEY`, la photo est conservée et Bingo demande simplement le
 | `npm run test:unit` | normalisation des références, explications, formats français |
 | `npm run test:db` | règles d’accès, stockage privé, réservations simultanées (Supabase local requis) |
 | `npm run test:e2e` | parcours Playwright : vente de démonstration complète, cas concrets, accessibilité à 360 et 1440 px |
+| `npm run env:local` | écrit `.env.local` depuis le Supabase local (`-- --reseau` : pour un téléphone sur le Wi-Fi) |
 | `npm run demo:seed` | (re)crée les données de démonstration |
 | `npm run communes:sql` | régénère la migration des communes depuis `supabase/data/communes.csv.gz` |
 

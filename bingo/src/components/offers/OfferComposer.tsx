@@ -22,6 +22,7 @@ import { formatBudget, formatEuros, parseEurosToCents } from '@/lib/format';
 import { placeLabel, type Place } from '@/lib/location';
 import { detectReference, inferAttributes, normalizeRef, refRelation } from '@/lib/refs';
 import { getBrowserSupabase } from '@/lib/supabase/client';
+import { newId } from '@/lib/uuid';
 
 export type ComposerRequest = {
   id: string;
@@ -137,7 +138,7 @@ export function OfferComposer({
       }
       const obj = fromObject ? await loadDraft<ObjectDraft>(OBJECT_DRAFT_KEY) : null;
       const base: OfferDraft = {
-        clientToken: crypto.randomUUID(),
+        clientToken: newId(),
         title: closetItem?.title ?? obj?.title ?? request.title,
         reference: closetItem
           ? (closetItem.reference ?? '')

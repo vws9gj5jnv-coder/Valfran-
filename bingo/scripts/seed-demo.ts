@@ -9,6 +9,7 @@
  * (projet de démonstration dédié, jamais la production).
  */
 import { readFileSync, existsSync } from 'node:fs';
+import { networkInterfaces } from 'node:os';
 import { join } from 'node:path';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
@@ -32,7 +33,16 @@ if (!url || !secret) {
   console.error('NEXT_PUBLIC_SUPABASE_URL et SUPABASE_SECRET_KEY sont nécessaires (voir .env.example).');
   process.exit(1);
 }
-const isLocal = /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?/.test(url);
+// « Locale » : l'URL désigne cet ordinateur (boucle locale, ou son adresse sur le Wi-Fi pour tester sur un téléphone).
+const isLocal = (() => {
+  try {
+    const host = new URL(url).hostname;
+    const own = Object.values(networkInterfaces()).flat().map((a) => a?.address);
+    return host === 'localhost' || host === '127.0.0.1' || own.includes(host);
+  } catch {
+    return false;
+  }
+})();
 if (!isLocal && process.env.BINGO_DEMO_SEED !== 'autoriser') {
   console.error(`Refusé : ${url} n'est pas une instance locale. Les données de démonstration ne doivent jamais aller en production.`);
   console.error('Pour un projet de démonstration dédié uniquement : BINGO_DEMO_SEED=autoriser npm run demo:seed');

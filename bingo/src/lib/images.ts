@@ -1,5 +1,7 @@
 'use client';
 
+import { newId } from '@/lib/uuid';
+
 /**
  * Préparation des photos dans le navigateur : orientation corrigée, redimensionnement
  * (1 800 px maximum), compression JPEG et suppression des métadonnées (dont la position GPS).
@@ -97,5 +99,5 @@ export function formatBytes(bytes: number): string {
 
 /** Nom de fichier aléatoire rangé dans le dossier du propriétaire : « <uuid>/<uuid>.jpg ». */
 export function photoPath(userId: string): string {
-  return `${userId}/${crypto.randomUUID()}.jpg`;
+  return `${userId}/${newId()}.jpg`;
 }

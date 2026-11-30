@@ -17,6 +17,7 @@
     "db:start": "supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,postgres-meta,realtime",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
+    "env:local": "tsx scripts/env-local.ts",
     "demo:seed": "tsx scripts/seed-demo.ts",
     "communes:sql": "tsx scripts/build-communes-sql.ts"
   },

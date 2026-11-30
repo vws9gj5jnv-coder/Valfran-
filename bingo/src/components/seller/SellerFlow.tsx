@@ -16,6 +16,7 @@ import { placeLabel, rememberPlace, type Place } from '@/lib/location';
 import { explainParts, type Evaluation } from '@/lib/match';
 import { detectReference, inferAttributes } from '@/lib/refs';
 import { getBrowserSupabase } from '@/lib/supabase/client';
+import { newId } from '@/lib/uuid';
 
 export type ObjectDraft = {
   title: string;
@@ -192,7 +193,7 @@ export function SellerFlow({ viewerId, defaultPlace, recognitionEnabled }: { vie
     setPhotoError(null);
     try {
       const p = await preparePhoto(file);
-      const photo: PickedPhoto = { id: crypto.randomUUID(), blob: p.blob, width: p.width, height: p.height };
+      const photo: PickedPhoto = { id: newId(), blob: p.blob, width: p.width, height: p.height };
       const next = { ...draft, photo, recognized: null };
       setDraft(next);
       await saveDraft(OBJECT_DRAFT_KEY, next);
@@ -264,7 +265,7 @@ export function SellerFlow({ viewerId, defaultPlace, recognitionEnabled }: { vie
     setCloset({ state: 'saving' });
     const supabase = getBrowserSupabase();
     try {
-      const itemId = crypto.randomUUID();
+      const itemId = newId();
       const paths: string[] = [];
       if (draft.photo) {
         const path = `${viewerId}/${itemId}.jpg`;

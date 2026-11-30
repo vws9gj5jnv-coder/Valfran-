@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { formatBytes, PhotoError, preparePhoto } from '@/lib/images';
+import { newId } from '@/lib/uuid';
 
 export type PickedPhoto = { id: string; blob: Blob; width: number; height: number; note?: string; uploadedPath?: string };
 
@@ -53,7 +54,7 @@ export function PhotoPicker({
       try {
         const p = await preparePhoto(file);
         if (p.originalBytes > 3 * 1024 * 1024) notes.push(`Photo réduite automatiquement : ${formatBytes(p.originalBytes)} → ${formatBytes(p.bytes)}.`);
-        next.push({ id: crypto.randomUUID(), blob: p.blob, width: p.width, height: p.height });
+        next.push({ id: newId(), blob: p.blob, width: p.width, height: p.height });
       } catch (e) {
         setMessage({ tone: 'error', text: e instanceof PhotoError ? e.message : 'Impossible d’ajouter cette photo. Essayez-en une autre.' });
       }

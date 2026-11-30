@@ -11,6 +11,7 @@ import { frenchError, isNetworkError, OFFLINE_MESSAGE } from '@/lib/errors';
 import { centsToInput, parseEurosToCents } from '@/lib/format';
 import type { Place } from '@/lib/location';
 import { getBrowserSupabase } from '@/lib/supabase/client';
+import { newId } from '@/lib/uuid';
 
 export type ClosetItemInitial = {
   id: string;
@@ -55,7 +56,7 @@ export function ClosetItemForm({ viewerId, defaultPlace, initial }: { viewerId: 
       if (!alive) return;
       if (saved?.id && !initial) return setD(saved);
       setD({
-        id: initial?.id ?? crypto.randomUUID(),
+        id: initial?.id ?? newId(),
         title: initial?.title ?? '',
         brand: initial?.brand ?? '',
         reference: initial?.reference ?? '',
